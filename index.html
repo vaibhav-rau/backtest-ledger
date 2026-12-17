@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest ledger: 1,700 trading strategies tested</title>
+<meta name="description" content="A public ledger of about 1,700 backtested trading strategies across prediction markets, stocks, crypto and options, with charts for every result and a strategy simulator.">
+<meta name="claude:search" content="A public ledger of about 1,700 backtested trading strategies across prediction markets, stocks, crypto and options, with charts for every result and a strategy simulator. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Backtest ledger: 1,700 trading strategies tested">
+<meta property="og:description" content="A public ledger of about 1,700 backtested trading strategies across prediction markets, stocks, crypto and options, with charts for every result and a strategy simulator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html" aria-current="page">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>About 1,700 trading strategies tested. Almost none beat holding the market.</h1><p class="lede">A research notebook from November and December 2026: prediction-market bots, intraday stock and crypto rules, option strategies, long-term portfolios and strategies from viral finance videos. Each was backtested with trading costs and judged on the older and newer half of its data separately. Everything is published, including the losers.</p><div class="figs"><div><b>~1,700</b><span>rules and strategies backtested</span></div><div><b>37</b><span>strategy groups run live or on paper on Kalshi</span></div><div><b class=pos>+20.5%</b><span>a year, the best result: a slow trend and momentum portfolio</span></div><div><b class=neg>0</b><span>strategies that earn 1% a day</span></div></div></div></section><section class="sec" id="best"><div class="wrap"><h2>The best result in each market, next to simply holding</h2><p>The highest yearly return that held up in both halves of its data, for each kind of strategy. Most of them didn't beat buying QQQ and waiting; the ones that did trade only a few times a year.</p><div class="panel"><h3>Best surviving strategy per category</h3><p class="sub">Average yearly return, no leverage, after costs. Grey bars are the benchmark for the group above them; test periods differ by group.</p><div id="c-best"></div><p class="cap">Prediction markets and the short-hold stock rules have no bar: no rule in either was clearly profitable in both halves.</p><div id="c-best-t"></div></div></div></section><section class="sec" id="areas"><div class="wrap"><h2>What each area found</h2><p>Every page has the full results, a chart for each test and the numbers behind it.</p><div class="cards"><a class="card" href="prediction-markets.html"><span class="verdict no">Nothing survived</span><h3>Prediction markets</h3><p>Kalshi bots that won 93–97% of their bets still lost money.</p><div class="k">0 of ~424<small>15-minute bitcoin rules positive in both halves</small></div></a><a class="card" href="stocks.html"><span class="verdict meh">Small and fragile</span><h3>Stocks, intraday</h3><p>Published day-trading strategies mostly lose; two held up and still trailed buy-and-hold.</p><div class="k">6 of 1,256<small>short-hold rules positive in both halves</small></div></a><a class="card" href="crypto.html"><span class="verdict meh">One rule, plus carry</span><h3>Crypto</h3><p>One hourly breakout rule held up on BTC and ETH.</p><div class="k">+6.8%<small>a year from bitcoin funding carry, never more than 2% down over 30 days</small></div></a><a class="card" href="options.html"><span class="verdict no">None beat the index</span><h3>Options</h3><p>High-win-rate structures like iron condors did the worst.</p><div class="k">0 of 11<small>option strategies beat the S&amp;P 500, 2007–2026</small></div></a><a class="card" href="portfolios.html"><span class="verdict yes">This worked</span><h3>Portfolios</h3><p>Trend filters plus monthly momentum beat QQQ in both halves.</p><div class="k">+20.5%<small>a year, worst drop −23%, versus −35% for QQQ</small></div></a><a class="card" href="viral.html"><span class="verdict no">None tradable</span><h3>Viral ideas</h3><p>Real mechanics, but no edge left by the time they're popular.</p><div class="k">0 of 5<small>TikTok strategies that made money when tested</small></div></a><a class="card" href="simulator.html" style="grid-column:1/-1;min-height:0"><span class="verdict meh">Try it</span><h3>Simulate any strategy</h3><p>Pick a strategy from the ledger or type in your own numbers, set money, years and leverage, and see 400 simulated futures, including how often leverage wipes an account out.</p></a></div></div></section><section class="sec" id="lessons"><div class="wrap"><h2>Six lessons from 1,700 tests</h2><div class="les"><div><b>High win rates hide losses</b>Bots that won 93–97% of their bets still lost money, because one loss at those prices erases 15 to 30 wins.</div><div><b>Costs decide intraday trading</b>Most short-term rules have a tiny edge before costs. A one-basis-point fee plus the spread erases it.</div><div><b>Leverage multiplies the noise too</b>Every route to 1% a day needed 6 to 108 times leverage, and every one was wiped out in the backtest at that leverage.</div><div><b>Both halves must agree</b>Many rules looked great in one half and lost in the other. Requiring both halves to be positive caught nearly all of them.</div><div><b>Slow beats fast</b>The strategies that held up trade a few times a year: trend filters, monthly momentum, funding carry.</div><div><b>Explanations aren't edges</b>Viral videos describe real market mechanics, but by the time an effect is popular it's usually priced in.</div></div></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="nx" href="prediction-markets.html"><small>Next</small><b>Prediction markets</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+L.hbar('c-best',{rows:[
+ ['Trend + momentum portfolio (2021–26)',20.5],['Volatility breakout, ETH hourly (2021–26)',19.3],['Just hold QQQ (2021–26)',14.1,'Benchmark for the portfolio row','var(--mut)'],'-',
+ ['Noise-area momentum, QQQ 5-min (2020–26)',9.4],['Just hold QQQ (2020–26)',17.4,'Benchmark for the intraday row','var(--mut)'],'-',
+ ['Funding carry, BTC (2020–26)',6.8],['Buy VIX calls as a tail hedge (2007–26)',9.2],['S&P 500 (2007–26)',8.4,'Benchmark for the options row','var(--mut)']]});
+L.table('c-best-t',['Category','Best strategy','Per year','Benchmark','Benchmark per year'],[
+ ['Portfolios','Trend thirds + top 10% momentum','+20.5%','Hold QQQ, same dates','+14.1%'],
+ ['Crypto hourly','Volatility breakout, ETH','+19.3%','Hold ETH','+12.2%'],
+ ['Stocks intraday','Noise-area momentum, QQQ','+9.4%','Hold QQQ','+17.4%'],
+ ['Crypto carry','Funding carry, BTC','+6.8%','Cash','~4–5%'],
+ ['Options','Buy VIX calls as a tail hedge','+9.2%','S&amp;P 500','+8.4%'],
+ ['Prediction markets','None held up','–','–','–'],
+ ['Short-hold stock rules','None worth trading','–','–','–']],2);
+
+</script>
+</body>
+</html>

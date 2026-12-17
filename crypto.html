@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto · Backtest ledger</title>
+<meta name="description" content="Six hourly crypto strategies on BTC, ETH and SOL, the leverage needed for 1% a day, and seven years of funding-rate carry.">
+<meta name="claude:search" content="Six hourly crypto strategies on BTC, ETH and SOL, the leverage needed for 1% a day, and seven years of funding-rate carry. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Crypto · Backtest ledger">
+<meta property="og:description" content="Six hourly crypto strategies on BTC, ETH and SOL, the leverage needed for 1% a day, and seven years of funding-rate carry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html" aria-current="page">Crypto</a><a href="options.html">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>Crypto: one hourly rule held up, and carry is real but small</h1><p class="lede">Coinbase hourly bars from 2021 to December 2026 for bitcoin, ether and solana, with futures-level fees of 0.05% a side and no leverage. Plus seven years of Deribit funding payments for the carry trade. At regular retail spot fees of 0.4–0.6% a trade, every hourly strategy loses.</p><div class="figs"><div><b>52,169</b><span>hourly bars per coin</span></div><div><b>1</b><span>hourly rule positive in both halves on two coins</span></div><div><b class=pos>+6.8%</b><span>a year from bitcoin funding carry</span></div><div><b class=neg>6–29×</b><span>leverage needed for 1% a day; all wiped out</span></div></div></div></section><section class="sec" id="hourly"><div class="wrap"><h2>Six hourly strategies on three coins</h2><p>Only the Larry Williams volatility breakout beat holding on bitcoin and ether, with a far smaller worst drop. The rest lost most of their money.</p><div class="panel"><h3>Yearly return by strategy and coin</h3><p class="sub">No leverage, 0.05% per side, 2021–Dec 2026 (SOL from June 2021)</p><div id="c-hr"></div><div id="c-hr-t"></div></div><div class="grid2"><div class="panel"><h3>Worst drop: breakout vs holding</h3><p class="sub">Largest fall from a peak</p><div id="c-dd"></div></div><div class="panel"><h3>Volatility breakout by half</h3><p class="sub">Yearly return in each half</p><div id="c-vbh"></div></div></div></div></section><section class="sec" id="lev"><div class="wrap"><h2>What 1% a day would take</h2><p>The leverage needed to lift each of the best strategies to 1% a day, next to the Kelly-optimal leverage its own backtest supports. Every one went to zero at the leverage required.</p><div class="panel"><h3>Leverage needed vs leverage supported</h3><p class="sub">Times the account size</p><div id="c-lev"></div><p class="cap">At 6× to 29× leverage, each strategy's worst backtest drop exceeds 100%: the account is wiped out.</p><div id="c-lev-t"></div></div></div></section><section class="sec" id="carry"><div class="wrap"><h2>Funding-rate carry</h2><p>Hold the coin and short the same amount in perpetual futures, collecting the funding payments that leveraged buyers pay. Deribit funding history, December 2019 to December 2026, with 0.4% round-trip costs on both legs.</p><div class="grid2"><div class="panel"><h3>Bitcoin carry by year</h3><p class="sub">Yearly return, always on</p><div id="c-cy"></div></div><div class="panel"><h3>Ether carry by year</h3><p class="sub">Yearly return, always on</p><div id="c-ce"></div></div></div><div class="panel"><h3>Four ways to run it</h3><p class="sub">Yearly return, BTC and ETH</p><div id="c-cv"></div><p class="cap">Switching off when funding turns negative cuts the worst 30 days to almost nothing but gives up some return. Carry was worth it in bull markets; in 2025–26 it's close to what cash pays.</p><div id="c-cv-t"></div></div></div></section><section class="sec" id="other"><div class="wrap"><h2>Also tested</h2><p>Memecoin sniping (about one in three new coins went to zero), altcoin trend following, shorting, leveraged and regime-switching versions, and dip-buying ladders. None held up in both halves.</p></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="stocks.html"><small>Previous</small><b>Stocks</b></a><a class="nx" href="options.html"><small>Next</small><b>Options</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+const hr=[['Buy and hold',8.5,12.2,9.2],['Volatility breakout (Larry Williams)',9.8,19.3,1.6],['48-hour breakout, long/short',-32.2,1.9,22.1],['24-hour momentum, long/flat',-33.9,-30.9,-21.8],['24-hour momentum, long/short',-66.6,-69.5,-67.8],['RSI(2) hourly mean reversion',-57.8,-68.0,-37.0],['Best 6 hours of the day',-50.0,-62.3,-63.8]];
+L.hbar('c-hr',{series:['BTC','ETH','SOL'],rows:hr.map(r=>[r[0],[r[1],r[2],r[3]]])});
+L.table('c-hr-t',['Strategy','BTC %/yr','ETH %/yr','SOL %/yr'],hr.map(r=>[r[0],L.fmt(r[1]),L.fmt(r[2]),L.fmt(r[3])]));
+L.hbar('c-dd',{series:['Hold','Volatility breakout'],rows:[['BTC',[-76.7,-29.4]],['ETH',[-79.4,-34.6]],['SOL',[-96.3,-59.5]]]});
+L.hbar('c-vbh',{series:['Older half','Newer half'],rows:[['BTC',[12.2,7.5]],['ETH',[29.8,9.6]],['SOL',[4.6,-1.3]]]});
+L.hbar('c-lev',{series:['Kelly-optimal','Needed for 1%/day'],unit:'×',dec:1,signed:false,rows:[['SOL 48-hour breakout',[.7,6]],['ETH 48-hour breakout',[.5,13]],['ETH volatility breakout',[2.1,16]],['BTC volatility breakout',[2.1,29]]]});
+L.table('c-lev-t',['Strategy','Kelly-optimal','Needed','Worst drop at that leverage'],[['SOL 48-hour breakout','0.7×','6×','−100%'],['ETH 48-hour breakout','0.5×','13×','−100%'],['ETH volatility breakout','2.1×','16×','−100%'],['BTC volatility breakout','2.1×','29×','−100%']]);
+L.vbar('c-cy',{rows:[['2020',9.3],['2021',16.5],['2022',-2.3],['2023',6.9],['2024',10.3],['2025',5.4],['2026',1.5]]});
+L.vbar('c-ce',{rows:[['2020',6.3],['2021',17.3],['2022',-6.1],['2023',7.9],['2024',8.4],['2025',1.0],['2026',1.1]]});
+const cv=[['Always on',6.8,5.1,-2.0,-2.8],['On when last week’s funding > 0',5.5,4.0,-.2,-.2],['On when last week’s funding > 0.01%/day',3.9,3.4,0,0],['On when last month’s funding > 0.01%/day',5.3,5.1,-.8,-1.1]];
+L.hbar('c-cv',{series:['BTC','ETH'],rows:cv.map(c=>[c[0],[c[1],c[2]]])});
+L.table('c-cv-t',['Version','BTC %/yr','BTC worst 30 days','ETH %/yr','ETH worst 30 days'],cv.map(c=>[c[0],L.fmt(c[1]),L.fmt(c[3]),L.fmt(c[2]),L.fmt(c[4])]));
+
+</script>
+</body>
+</html>

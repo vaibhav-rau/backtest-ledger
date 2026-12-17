@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolios · Backtest ledger</title>
+<meta name="description" content="A trend and momentum portfolio of QQQ, bitcoin and top momentum stocks that beat QQQ in both halves of 2021–2026.">
+<meta name="claude:search" content="A trend and momentum portfolio of QQQ, bitcoin and top momentum stocks that beat QQQ in both halves of 2021–2026. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Portfolios · Backtest ledger">
+<meta property="og:description" content="A trend and momentum portfolio of QQQ, bitcoin and top momentum stocks that beat QQQ in both halves of 2021–2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html">Options</a><a href="portfolios.html" aria-current="page">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>What did work: slow, rules-based portfolios</h1><p class="lede">A third each in QQQ when it's above its 200-day average, bitcoin when it's above its 150-day average, and the strongest momentum stocks re-ranked monthly, scaled down when the mix gets too volatile. Idle money earns interest. It trades a handful of times a month and beat QQQ in both halves of 2021–2026.</p><div class="figs"><div><b class=pos>+20.5%</b><span>a year, top-10% momentum version</span></div><div><b>−23%</b><span>worst drop, versus −35% for QQQ</span></div><div><b>1.06</b><span>Sharpe ratio, versus 0.69 for QQQ</span></div><div><b class=neg>2022</b><span>still a losing year (−8% to −11%)</span></div></div></div></section><section class="sec" id="versions"><div class="wrap"><h2>Five versions against holding QQQ</h2><p>Each version tested on the older half (Jan 2021–Dec 2023) and the newer half (Dec 2023–Dec 2026). The bar to beat in each half is QQQ.</p><div class="panel"><h3>Yearly return by half</h3><p class="sub">Vol-targeted, Jan 2021–Dec 2026, split at Dec 19, 2023</p><div id="c-ver"></div><div id="c-ver-t"></div></div><div class="grid2"><div class="panel"><h3>Worst drop</h3><p class="sub">Largest fall from a peak, whole period</p><div id="c-pdd"></div></div><div class="panel"><h3>Sharpe ratio</h3><p class="sub">Return per unit of risk, whole period</p><div id="c-psh"></div></div></div></div></section><section class="sec" id="years"><div class="wrap"><h2>Year by year</h2><p>Top-10-stocks version. It had one losing year and a flat 2026 so far; the gains come in lumps.</p><div class="panel"><h3>Calendar-year return</h3><p class="sub">Top-10-stocks version, vol-targeted</p><div id="c-yr"></div><p class="cap">2026 runs to December 8. Positive months: 60% (MTUM-trend version); worst month −9.4%.</p><div id="c-yr-t"></div></div></div></section><section class="sec" id="why"><div class="wrap"><h2>Why it holds together</h2><p>The three pieces rarely move together. Bitcoin's daily returns correlate only about 0.2 with QQQ and with momentum stocks, so the mix falls less than any one piece.</p><div class="panel"><h3>Correlation of daily returns with bitcoin</h3><p class="sub">1 = move together, 0 = unrelated</p><div id="c-cor"></div></div></div></section><section class="sec" id="smart"><div class="wrap"><h2>Copying the "smart money"</h2><p>Copying congressional trades (the Pelosi portfolio) trailed simply holding QQQ by 10.9 points. Corporate insider buying showed an edge only in small, illiquid stocks; in liquid stocks it was negative after costs.</p></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="options.html"><small>Previous</small><b>Options</b></a><a class="nx" href="viral.html"><small>Next</small><b>Viral ideas</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+const V=[['Trend thirds + top 10 momentum stocks',23.7,20.0,27.5,-21.8,1.11],['Trend thirds + top 10% momentum',20.5,19.1,21.9,-23.4,1.06],['BTC + QQQ trend, 50/50',17.7,21.0,14.4,-20.6,.96],['Trend thirds + MTUM ETF',17.1,15.4,18.9,-25.7,.98],['Trend thirds + MTUM with 200-day trend',15.9,14.7,17.2,-21.6,.95],['Just hold QQQ (benchmark)',14.1,10.5,17.7,-35.0,.69]];
+L.hbar('c-ver',{series:['Older half','Newer half'],rows:V.map(v=>[v[0],[v[2],v[3]]])});
+L.table('c-ver-t',['Portfolio','Whole period','Older half','Newer half','Worst drop','Sharpe'],V.map(v=>[v[0],L.fmt(v[1]),L.fmt(v[2]),L.fmt(v[3]),L.fmt(v[4]),v[5].toFixed(2)]));
+L.hbar('c-pdd',{rows:V.map((v,i)=>[v[0],v[4],null,i==5?'var(--mut)':null])});
+L.hbar('c-psh',{unit:'',dec:2,signed:false,color:'var(--s1)',rows:V.map(v=>[v[0],v[5]])});
+L.vbar('c-yr',{rows:[['2021',36.3],['2022',-7.6],['2023',34.4],['2024',50.7],['2025',29.4],['2026',6.6]]});
+L.table('c-yr-t',['Year','Top 10 stocks version','MTUM-trend version'],[['2021','+36.3%','+23.3%'],['2022','−7.6%','−10.7%'],['2023','+34.4%','+36.2%'],['2024','+50.7%','+48.3%'],['2025','+29.4%','+3.3%'],['2026 (to Dec 8)','+6.6%','+4.4%']]);
+L.hbar('c-cor',{unit:'',dec:2,signed:false,color:'var(--s2)',min:0,max:1,rows:[['QQQ',.21],['Top 10% momentum stocks',.21],['Top 10 momentum stocks',.26],['MTUM ETF',.16]]});
+
+</script>
+</body>
+</html>

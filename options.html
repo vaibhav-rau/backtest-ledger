@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options · Backtest ledger</title>
+<meta name="description" content="Twelve option strategies from Cboe benchmark indices, 2007–2026, against the S&amp;P 500.">
+<meta name="claude:search" content="Twelve option strategies from Cboe benchmark indices, 2007–2026, against the S&amp;P 500. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Options · Backtest ledger">
+<meta property="og:description" content="Twelve option strategies from Cboe benchmark indices, 2007–2026, against the S&amp;P 500.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html" aria-current="page">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>Options: no structure beat owning the index</h1><p class="lede">Cboe publishes strategy indices that run fixed option rules on real S&amp;P 500 option prices. They're the cleanest long option backtests available: 2007 to 2026, including 2008, before trading costs. Options reshape risk; over two decades none of them added return.</p><div class="figs"><div><b>19 years</b><span>of real S&amp;P 500 option prices</span></div><div><b>11</b><span>option strategies against the index</span></div><div><b class=neg>0</b><span>beat the S&amp;P 500 on return and drop together</span></div><div><b class=neg>~25×</b><span>leverage the best needs for 1% a day</span></div></div></div></section><section class="sec" id="all"><div class="wrap"><h2>Twelve strategies, 2007–2026</h2><p>The only bar above the S&amp;P 500 is the VIX tail hedge, and it made almost all of that in 2016–2020.</p><div class="panel"><h3>Yearly return</h3><p class="sub">Before trading costs, 2007–2026</p><div id="c-opt"></div><div id="c-opt-t"></div></div><div class="panel"><h3>Return against worst drop</h3><p class="sub">Many strategies cut the drop, but they cut the return roughly as much. The high-win-rate structures sit at the bottom.</p><div id="c-orisk"></div></div></div></section><section class="sec" id="eras"><div class="wrap"><h2>It depends on the era</h2><p>The same strategies in two periods. Selling puts looked great in 2021–2026 (Sharpe 0.96), after doing poorly in 2016–2020. Hedges did the opposite.</p><div class="panel"><h3>2016–2020 vs 2021–2026</h3><p class="sub">Yearly return in each period</p><div id="c-era"></div><p class="cap">Selling options collects small premiums most days and gives them back in sudden crashes. Iron condors and butterflies, the most popular "high win rate" trades, did worst.</p><div id="c-era-t"></div></div></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="crypto.html"><small>Previous</small><b>Crypto</b></a><a class="nx" href="portfolios.html"><small>Next</small><b>Portfolios</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+const O=[["Buy VIX calls as a tail hedge", 9.2, 0.041, 0.61, -43.3, 23.8, 2.5], ["S&P 500 (benchmark)", 8.4, 0.04, 0.51, -56.8, 13.3, 11.5], ["Covered call, 30-delta", 8.0, 0.036, 0.54, -47.0, 9.5, 10.5], ["Covered call, 2% out of the money", 7.7, 0.037, 0.49, -44.8, 9.4, 10.0], ["Protective put", 7.7, 0.033, 0.61, -42.0, 15.2, 8.1], ["Sell 1-month puts", 7.0, 0.031, 0.56, -37.1, 5.6, 10.2], ["Covered combo (sell call + put)", 6.5, 0.029, 0.5, -42.7, 7.4, 9.1], ["Collar", 6.5, 0.028, 0.56, -26.3, 13.4, 7.9], ["Covered call, at the money", 5.7, 0.026, 0.46, -40.1, 5.5, 8.9], ["Sell weekly puts", 4.1, 0.019, 0.39, -28.6, 2.2, 5.0], ["Iron condor", 0.8, 0.005, 0.15, -19.7, -2.2, 3.2], ["Iron butterfly", -2.1, -0.006, -0.12, -54.9, -5.6, 0.4]];
+L.hbar('c-opt',{rows:O.map((o,i)=>[o[0],o[1],null,i==1?'var(--mut)':null])});
+L.table('c-opt-t',['Strategy','Per year','Average per day','Sharpe','Worst drop'],O.map(o=>[o[0],L.fmt(o[1]),L.fmt(o[2],'%',3),o[3].toFixed(2),L.fmt(o[4])]));
+L.scatter('c-orisk',{xl:'Worst drop',yl:'Yearly return',xn:'worst drop',yn:'return',h:340,line:[[0,0],[-56.8,8.4]],
+ pts:O.map((o,i)=>({l:o[0].replace(/ \(.*\)/,''),x:o[4],y:o[1],c:i==1?'var(--ink)':o[1]<0?'var(--neg)':'var(--s1)',lab:[0,1,7,10,11].includes(i)}))});
+L.hbar('c-era',{series:['2016–2020','2021–2026'],rows:O.map(o=>[o[0],[o[5],o[6]]])});
+L.table('c-era-t',['Strategy','2016–2020','2021–2026'],O.map(o=>[o[0],L.fmt(o[5]),L.fmt(o[6])]));
+
+</script>
+</body>
+</html>

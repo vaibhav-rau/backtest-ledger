@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · Backtest ledger</title>
+<meta name="description" content="Monte Carlo simulator for any backtested strategy: choose money, years, monthly deposits and leverage, and see 400 simulated outcomes.">
+<meta name="claude:search" content="Monte Carlo simulator for any backtested strategy: choose money, years, monthly deposits and leverage, and see 400 simulated outcomes. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Simulator · Backtest ledger">
+<meta property="og:description" content="Monte Carlo simulator for any backtested strategy: choose money, years, monthly deposits and leverage, and see 400 simulated outcomes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html" aria-current="page">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>Simulate any strategy</h1><p class="lede">Pick a strategy from the ledger, or enter your own return and volatility. The simulator runs 400 possible futures day by day, using that strategy's backtested average return and day-to-day swings, and shows where your money could end up.</p></div></section><section class="sec" style="border-top:0;padding-top:0"><div class="wrap"><div class="sim">
+<div class="panel">
+<label for="strat">Strategy</label><select id="strat"></select>
+<div id="customBox" hidden>
+<label for="cret">Yearly return, compounded (%)</label><input id="cret" type="number" step="0.5" value="10">
+<label for="cvol">Yearly volatility (%)</label><input id="cvol" type="number" step="0.5" value="18">
+</div>
+<label for="start">Starting money ($)</label><input id="start" type="number" min="0" step="100" value="3000">
+<label for="monthly">Added each month ($)</label><input id="monthly" type="number" min="0" step="50" value="0">
+<label for="years">Years <span class="rv" id="yv"></span></label><input id="years" type="range" min="1" max="30" step="1" value="5">
+<label for="lev">Leverage <span class="rv" id="lv"></span></label><input id="lev" type="range" min="0.5" max="30" step="0.5" value="1">
+<button class="go" id="run" type="button">Run again</button>
+<p class="note" style="margin-top:14px">Borrowed money costs 6% a year. An account that falls to zero stays at zero until the next deposit.</p>
+</div>
+<div class="panel">
+<div class="out" id="out"></div>
+<div class="legend"><span><i style="background:var(--ink)"></i>Median path</span><span><i style="background:color-mix(in srgb,var(--brick) 25%,transparent)"></i>Middle 80% of outcomes</span><span><i style="background:var(--mut);height:2px"></i>Money put in</span></div>
+<svg id="fan" class="svgc" role="img" aria-label="Range of simulated account values over time"></svg>
+<p class="cap" id="daily"></p>
+</div>
+</div>
+<div class="panel" style="margin-top:20px"><h3>How leverage changes the odds</h3><p class="sub">Same strategy, same money and years, run at different leverage. Median ending value and the chance of losing 90% or more at some point.</p><div id="levtab"></div></div>
+<p class="note" style="margin-top:18px">Simplified model: normally distributed daily returns matched to each backtest's yearly return and Sharpe ratio. Real markets have fatter tails, so real crashes are worse than these simulations show. Not financial advice.</p>
+</div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="viral.html"><small>Previous</small><b>Viral ideas</b></a><a class="nx" href="method.html"><small>Next</small><b>Method</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+const $=L.$;
+// [name, compound yearly return %, yearly volatility %] — volatility from each backtest's average daily return and Sharpe ratio
+const S=[["Just hold QQQ (2020–26)",17.4,26.5],["Just hold SPY (2020–26)",12.4,20.4],["Trend + momentum portfolio",20.5,17.6],["Trend + top 10 momentum stocks",23.7,19.1],["BTC + QQQ trend, 50/50",17.7,17.1],
+ ["Noise-area momentum, QQQ",9.4,9.9],["Connors RSI(2), SPY",6.9,5.7],["Volatility breakout, ETH",19.3,33],["Volatility breakout, BTC",9.8,24.8],
+ ["Hold bitcoin (2021–26)",8.5,57],["Funding carry, BTC (volatility estimated)",6.8,3],["Sell 1-month puts (2007–26)",7.0,13.9],["Covered calls, 30-delta",8.0,16.8],["Iron condor",0.8,8.4],
+ ["VWAP trend, SPY (a loser)",-10.4,13.7],["RSI(2) 5-min, SPY (a loser)",-8.9,6.0],["High-yield cash, 4%",4,0],["Your own numbers",null,null]];
+$('strat').innerHTML=S.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');$('strat').value='2';
+const params=s=>s[1]==null?{mu:(+$('cret').value||0)/100,sig:Math.max(0,+$('cvol').value||0)/100}:{mu:s[1]/100,sig:s[2]/100};
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const fm=v=>v>=1e9?'$'+(v/1e9).toFixed(1)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e4?'$'+Math.round(v/1e3)+'K':'$'+Math.round(v).toLocaleString();
+const q=(a,p)=>{const s=Array.from(a).sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*(s.length-1)))]};
+// mu is the compound yearly return; daily drift adds back half the variance so the median path compounds at roughly that rate
+function sim(P0,M,Y,Lv,mu,sig,N,keep){
+ const D=Math.round(Y*252),step=Math.max(1,Math.round(D/120)),pts=Math.floor(D/step)+1,dm=(mu+sig*sig/2)/252,ds=sig/Math.sqrt(252),borrow=Math.max(0,Lv-1)*.06/252;
+ const paths=keep?Array.from({length:pts},()=>new Float64Array(N)):null,fin=new Float64Array(N);let ruin=0;
+ for(let k=0;k<N;k++){let v=P0,pk=P0,hit=false;if(keep)paths[0][k]=v;
+  for(let d=1;d<=D;d++){if(d%21===0)v+=M;
+   if(v>0){v*=1+Lv*(dm+ds*gauss())-borrow;if(v<0)v=0}
+   if(v>pk)pk=v;if(pk>0&&v<=pk*.1)hit=true;if(keep&&d%step===0&&d/step<pts)paths[d/step][k]=v}
+  fin[k]=v;if(hit)ruin++}
+ return{fin,ruin:ruin/N,paths,pts,step,D}}
+let last=null;
+function run(){
+ const s=S[+$('strat').value];$('customBox').hidden=s[1]!=null;const {mu,sig}=params(s);
+ const P0=Math.max(0,+$('start').value||0),M=Math.max(0,+$('monthly').value||0),Y=+$('years').value,Lv=+$('lev').value;
+ $('yv').textContent=Y+(Y==1?' year':' years');$('lv').textContent=Lv+'×'+(Lv==1?' (none)':'');
+ seed=seed||7;const s0=seed;const r=sim(P0,M,Y,Lv,mu,sig,400,true),put=i=>P0+M*Math.floor(i*r.step/21),putEnd=P0+M*Math.floor(r.D/21);
+ last={pts:r.pts,put,lo:r.paths.map(a=>q(a,.1)),md:r.paths.map(a=>q(a,.5)),hi:r.paths.map(a=>q(a,.9)),Y};
+ $('out').innerHTML=[[fm(q(r.fin,.5)),'median ending value'],[fm(q(r.fin,.1))+' – '+fm(q(r.fin,.9)),'middle 80% of outcomes'],[(Array.from(r.fin).filter(x=>x<putEnd).length/4).toFixed(0)+'%','chance of ending below what you put in'],[(r.ruin*100).toFixed(0)+'%','chance of losing 90%+ at some point']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+ const day=(Lv*mu-Math.max(0,Lv-1)*.06)/252*100;
+ $('daily').textContent=`Average gain per trading day at ${Lv}× leverage: ${day>=0?'+':''}${day.toFixed(3)}%. Earning 1% a day on average would take about ${mu>0?Math.round(1/(mu/252*100)):'infinite'}× leverage${mu>0?'':' (this strategy loses on average)'}.`;
+ draw();levtab(P0,M,Y,mu,sig,s0)}
+function levtab(P0,M,Y,mu,sig,s0){const keepSeed=s0;const rows=[1,2,3,5,10,20].map(Lv=>{seed=keepSeed;const r=sim(P0,M,Y,Lv,mu,sig,400,false);return[Lv+'×',fm(q(r.fin,.5)),(r.ruin*100).toFixed(0)+'%']});seed=keepSeed;
+ L.hbar('levtab',{unit:'%',dec:0,signed:false,color:'var(--neg)',min:0,max:100,rows:rows.map(r=>[r[0]+' leverage · median '+r[1],parseFloat(r[2]),r[0]+': median ending '+r[1]+', '+r[2]+' chance of a 90% loss'])})}
+const svg=$('fan');
+function draw(){if(!last)return;const W=svg.clientWidth||600,H=W<500?260:320,l=62,r=12,t=12,b=30,{pts,lo,md,hi,put,Y}=last;
+ const NY=L.nice(0,Math.max(...hi,put(pts-1),1),4),mx=NY.hi,x=i=>l+i/(pts-1)*(W-l-r),y=v=>t+(1-v/mx)*(H-t-b);
+ const band=hi.map((v,i)=>`${x(i)},${y(v)}`).join(' ')+' '+lo.map((v,i)=>`${x(i)},${y(v)}`).reverse().join(' ');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ let s=NY.t.map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${fm(v)}</text>`).join('');
+ const yrs=Math.min(Y,W<500?3:6);for(let k=0;k<=yrs;k++){const i=Math.round(k/yrs*(pts-1));s+=`<text x="${x(i)}" y="${H-8}" font-size="12" fill="var(--mut)" text-anchor="${k==0?'start':k==yrs?'end':'middle'}">${k==0?'Now':'Year '+Math.round(k/yrs*Y)}</text>`}
+ s+=`<polygon points="${band}" fill="var(--brick)" opacity=".2"/><polyline points="${Array.from({length:pts},(_,i)=>`${x(i)},${y(put(i))}`).join(' ')}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><polyline points="${md.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ svg.innerHTML=s}
+new ResizeObserver(draw).observe(svg);
+['strat','start','monthly','years','lev','cret','cvol'].forEach(i=>$(i).addEventListener('input',()=>{seed=7;run()}));
+$('run').addEventListener('click',()=>{seed=(Date.now()%100000)+1;run()});
+const qs=new URLSearchParams(location.search);if(qs.has('s'))$('strat').value=qs.get('s');
+run();
+
+</script>
+</body>
+</html>

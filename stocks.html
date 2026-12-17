@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks intraday · Backtest ledger</title>
+<meta name="description" content="Nine published day-trading strategies and 1,256 short-hold rules backtested on SPY and QQQ 5-minute bars, 2020–2026.">
+<meta name="claude:search" content="Nine published day-trading strategies and 1,256 short-hold rules backtested on SPY and QQQ 5-minute bars, 2020–2026. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Stocks intraday · Backtest ledger">
+<meta property="og:description" content="Nine published day-trading strategies and 1,256 short-hold rules backtested on SPY and QQQ 5-minute bars, 2020–2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html" aria-current="page">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>Stocks intraday: published strategies mostly lose</h1><p class="lede">SPY and QQQ 5-minute bars from January 2020 to December 2026: 1,731 trading days. Nine well-known day-trading strategies, several from academic papers, then 1,256 short-hold rules judged trade by trade. No leverage, one basis point of cost per round trip.</p><div class="figs"><div><b>1,731</b><span>trading days of 5-minute bars</span></div><div><b>2 of 9</b><span>published strategies positive in both halves on both ETFs</span></div><div><b class=neg>0 of 1,256</b><span>short-hold rules netting 0.05% a trade</span></div><div><b class=neg>108×</b><span>leverage the best rule needs for 1% a day</span></div></div></div></section><section class="sec" id="published"><div class="wrap"><h2>Nine published strategies on SPY and QQQ</h2><p>Average yearly return for each strategy run on both ETFs. Buy-and-hold is the bar to beat; nothing intraday came close.</p><div class="panel"><h3>Yearly return by strategy</h3><p class="sub">No leverage, 1 bp round-trip cost, Jan 2020–Dec 2026</p><div id="c-pub"></div><div id="c-pub-t"></div></div><div class="panel"><h3>Return against worst drop, QQQ</h3><p class="sub">Up and to the right of the dashed line is better than holding QQQ for the risk taken. Only noise-area momentum and Connors RSI(2) are close.</p><div id="c-risk"></div></div></div></section><section class="sec" id="halves"><div class="wrap"><h2>Did they hold up?</h2><p>The same strategies split into the older half (2020–mid 2023) and the newer half. A strategy that works should be positive in both.</p><div class="panel"><h3>QQQ, older half vs newer half</h3><p class="sub">Yearly return in each half</p><div id="c-halves"></div><p class="cap">VWAP trend made +9.0% a year in the first half on QQQ and lost 18.4% a year in the second: the classic look of a lucky backtest.</p><div id="c-halves-t"></div></div></div></section><section class="sec" id="mining"><div class="wrap"><h2>1,256 short-hold rules, judged per trade</h2><p>Momentum and fade signals over 1–12 bars, distance from VWAP, first and last hour, held 1–12 bars, on 5- and 15-minute bars. Thresholds were picked on the older half. The question: how much does each trade make after costs, in both halves?</p><div class="grid2"><div class="panel"><h3>How many rules cleared each bar</h3><p class="sub">Net profit per trade in both halves, of 1,256 rules</p><div id="c-funnel"></div></div><div class="panel"><h3>The ten best rules</h3><p class="sub">Net basis points per trade, older and newer half</p><div id="c-top"></div></div></div><div class="panel"><h3>Why the best rule still isn't tradable</h3><p class="sub">QQQ stretched far above VWAP in the last hour, held 15 minutes: about +0.023% to +0.057% a trade, once every two or three days.</p><div id="c-lev"></div><p class="cap">Its trades swing ±0.45% each. At the 108× leverage needed for 1% a day, one ordinary bad trade loses about half the account. Kelly-optimal leverage is 11×.</p><div id="c-mining-t"></div></div></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="prediction-markets.html"><small>Previous</small><b>Prediction markets</b></a><a class="nx" href="crypto.html"><small>Next</small><b>Crypto</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+const pub=[['Buy and hold (benchmark)',12.4,.71,-34.2,9.0,15.8,17.4,.79,-35.6,16.7,18.1],['Noise-area momentum (Zarattini 2024)',4.7,.67,-12.5,8.8,.7,9.4,1.00,-13.3,9.8,9.1],['Connors RSI(2), daily swing',6.9,1.23,-6.7,6.0,7.9,5.9,.79,-8.2,2.3,9.7],['30-min opening range breakout',2.2,.26,-21.5,2.8,1.5,3.0,.29,-26.6,.9,5.1],['5-min opening range breakout (Zarattini 2023)',-.8,-.06,-19.4,.5,-2.0,2.1,.25,-13.4,3.1,1.2],['Gap fade over 0.3%',-1.4,-.10,-22.8,-2.5,-.4,-5.1,-.33,-40.9,-3.7,-6.6],['Last-half-hour momentum (Gao 2018)',-5.4,-1.03,-32.7,-6.5,-4.2,-5.7,-.96,-37.0,-7.5,-3.9],['RSI(2) 5-min mean reversion',-8.9,-1.46,-56.0,-6.3,-11.4,-7.8,-1.03,-56.4,-7.4,-8.2],['VWAP trend (Zarattini & Aziz)',-10.4,-.69,-58.7,-6.9,-13.6,-5.7,-.23,-52.1,9.0,-18.4]];
+L.hbar('c-pub',{series:['SPY','QQQ'],rows:pub.map(p=>[p[0],[p[1],p[6]]])});
+L.table('c-pub-t',['Strategy','SPY %/yr','SPY Sharpe','SPY worst drop','QQQ %/yr','QQQ Sharpe','QQQ worst drop'],pub.map(p=>[p[0],L.fmt(p[1]),p[2].toFixed(2),L.fmt(p[3]),L.fmt(p[6]),p[7].toFixed(2),L.fmt(p[8])]));
+L.scatter('c-risk',{xl:'Worst drop (QQQ)',yl:'Yearly return (QQQ)',xn:'worst drop',yn:'return',line:[[0,0],[-35.6,17.4]],h:340,
+ pts:pub.map((p,i)=>({l:p[0].replace(/ \(.*\)/,''),x:p[8],y:p[6],c:i==0?'var(--ink)':p[6]<0?'var(--neg)':'var(--pos)',lab:i<3||i==8}))});
+L.hbar('c-halves',{series:['Older half','Newer half'],rows:pub.map(p=>[p[0],[p[9],p[10]]])});
+L.table('c-halves-t',['Strategy','SPY older','SPY newer','QQQ older','QQQ newer'],pub.map(p=>[p[0],L.fmt(p[4]),L.fmt(p[5]),L.fmt(p[9]),L.fmt(p[10])]));
+L.hbar('c-funnel',{unit:'',dec:0,signed:false,color:'var(--ink)',min:0,max:8,rows:[['Positive at all',6],['At least +1 bp a trade',2],['At least +2 bp a trade',1],['At least +5 bp a trade (0.05%)',0]]});
+const tops=[['QQQ 5m · VWAP stretch, last hour, hold 3',2.3,5.7],['QQQ 5m · VWAP stretch, last hour, hold 1',1.1,1.4],['SPY 5m · VWAP stretch, last hour, hold 3',1.0,3.1],['SPY 5m · fade VWAP extreme, hold 1',1.1,.5],['SPY 5m · VWAP stretch, last hour, hold 1',.3,.6],['QQQ 15m · VWAP stretch, all day, hold 1',.1,3.9],['SPY 15m · VWAP 90th pct, hold 1',.1,-.1],['QQQ 15m · VWAP 90th pct, hold 1',-.4,-.6],['SPY 5m · VWAP 90th pct, hold 3',-.7,.2],['SPY 5m · VWAP 90th pct, hold 6',-.8,1.8]];
+L.hbar('c-top',{series:['Older half','Newer half'],unit:'bp',rows:tops.map(t=>[t[0],[t[1],t[2]]])});
+L.hbar('c-lev',{unit:'×',dec:0,signed:false,color:'var(--ink)',rows:[['Leverage the backtest supports (Kelly)',11],['Leverage needed for 1% a day',108,'108×: one 1-standard-deviation bad trade loses about 49%']]});
+L.table('c-mining-t',['Rule','Older bp/trade','Newer bp/trade'],tops.map(t=>[t[0],L.fmt(t[1],'',1),L.fmt(t[2],'',1)]));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction markets · Backtest ledger</title>
+<meta name="description" content="Results from 424 mined Kalshi 15-minute bitcoin rules and 37 live and paper Kalshi strategy groups: high win rates, steady losses.">
+<meta name="claude:search" content="Results from 424 mined Kalshi 15-minute bitcoin rules and 37 live and paper Kalshi strategy groups: high win rates, steady losses. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Prediction markets · Backtest ledger">
+<meta property="og:description" content="Results from 424 mined Kalshi 15-minute bitcoin rules and 37 live and paper Kalshi strategy groups: high win rates, steady losses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html" aria-current="page">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>Prediction markets: high win rates, steady losses</h1><p class="lede">Kalshi's 15-minute bitcoin markets were mined hardest, with 2,655 real windows of minute-by-minute prices. Separately, 37 strategy groups across sports, esports, crypto and weather ran with real money or on paper. Kalshi's fees and the price of near-certain contracts beat nearly all of them.</p><div class="figs"><div><b>2,655</b><span>15-minute bitcoin windows recorded</span></div><div><b class=neg>0 of ~424</b><span>mined rules positive in both halves</span></div><div><b>2 of 37</b><span>strategy groups positive in both halves</span></div><div><b>93–97%</b><span>win rates on bots that still lost money</span></div></div></div></section><section class="sec" id="rules"><div class="wrap"><h2>Every rule family flipped negative on newer data</h2><p>Rules were chosen on the older half of the windows, then checked on the newer half. 84 rules in four new families, after 340 earlier ones (price bands, momentum, model edge). The best of each family looked fine on old data and lost on new data.</p><div class="panel"><h3>Best rule in each family, profit per bet</h3><p class="sub">Cents per $1 contract after Kalshi fees. Older half picked the rule; newer half is the honest test.</p><div id="c-fam"></div><p class="cap">A logistic-regression model's auto-buy rule lost 0.3¢ per bet. Adding "buy again on a dip" lost a further 2.2¢.</p><div id="c-fam-t"></div></div></div></section><section class="sec" id="bots"><div class="wrap"><h2>Winning almost every bet, losing money anyway</h2><p>Last-minute bots bought the near-certain side of crypto markets in their final minute, at 90–99¢. They won almost every time. But a contract bought at 95¢ pays 5¢ when it wins and loses 95¢ when it doesn't, so one loss erases about 19 wins.</p><div class="grid2"><div class="panel"><h3>Win rate</h3><p class="sub">Share of settled bets won</p><div id="c-win"></div></div><div class="panel"><h3>Profit or loss</h3><p class="sub">Dollars, settled bets, Nov 28–Dec 10</p><div id="c-pnl"></div></div></div><div class="panel"><h3>Daily results of the last-minute bots</h3><p class="sub">Dollars per day. The good days were small, the bad days large.</p><div class="grid2" style="gap:28px"><div><h3 style="font-size:16px">BTC</h3><div id="c-d1"></div></div><div><h3 style="font-size:16px">DOGE</h3><div id="c-d2"></div></div></div><div id="c-bots-t"></div></div></div></section><section class="sec" id="score"><div class="wrap"><h2>The scorecard: 37 strategy groups</h2><p>Every strategy group with at least 40 settled bets, snapshot of December 10. Only two were positive in both halves of their history, and neither is clearly better than luck (t-statistics of 1.8 and 1.3). The worst eight are below.</p><div class="grid2"><div class="panel"><h3>Positive in both halves</h3><p class="sub">Total profit, dollars</p><div id="c-good"></div></div><div class="panel"><h3>Biggest losers</h3><p class="sub">Total profit or loss, dollars</p><div id="c-bad"></div></div></div><div class="panel"><h3>Win rate tells you almost nothing</h3><p class="sub">Each strategy group plotted by win rate and profit per bet. High-win-rate strategies lost as reliably as low ones.</p><div id="c-wr"></div><div id="c-score-t"></div></div></div></section><section class="sec" id="other"><div class="wrap"><h2>Arbitrage and other ideas</h2><p>Kalshi versus Polymarket cross-site arbitrage: every apparent price gap was a stale quote, and no lockable trade appeared. Weather forecasts versus Kalshi weather markets: about zero edge. Kalshi's liquidity rewards paid about $4.60 over ten days.</p></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="index.html"><small>Previous</small><b>Overview</b></a><a class="nx" href="stocks.html"><small>Next</small><b>Stocks</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+L.hbar('c-fam',{series:['Older half (chosen)','Newer half (test)'],unit:'¢',dec:2,rows:[
+ ['Resting bids instead of paying the ask',[-4.29,-10.86]],['Fading one-minute overreactions',[1.16,-4.20]],
+ ['Betting with or against streaks',[-0.88,-3.60]],['Trading only certain hours (UTC 0–5)',[8.51,-16.12]]]});
+L.table('c-fam-t',['Family','Older half bets','Older ¢/bet','Newer half bets','Newer ¢/bet','Newer t-stat'],[
+ ['Resting bids (maker)','113','−4.29','152','−10.86','−4.4'],['Fade overreactions','484','+1.16','539','−4.20','−2.2'],
+ ['Streaks','142','−0.88','160','−3.60','−1.0'],['Time of day','59','+8.51','65','−16.12','−3.4']]);
+const bots=[['BTC 15-min auto-trader (live)',43,23,-9.50],['BTC last-minute favorites',85,79,-5.36],['SOL last-minute favorites',139,131,-3.01],['DOGE last-minute favorites',127,123,-1.77],['Crypto hourly markets',72,62,-3.17],['Crypto long shots (paper)',579,485,-16.08]];
+L.hbar('c-win',{rows:bots.map(b=>[b[0],b[2]/b[1]*100]),color:'var(--s1)',signed:false,min:0,max:100});
+L.hbar('c-pnl',{unit:'$',dec:2,rows:bots.map(b=>[b[0],b[3]])});
+L.vbar('c-d1',{unit:'$',dec:2,rows:[['Dec 6',4.48],['Dec 7',-5.39],['Dec 8',-5.26],['Dec 9',0.92],['Dec 10',-0.11]]});
+L.vbar('c-d2',{unit:'$',dec:2,rows:[['Dec 6',1.47],['Dec 7',-8.29],['Dec 8',2.26],['Dec 9',2.26],['Dec 10',0.53]]});
+L.table('c-bots-t',['Bot','Bets','Won','Win rate','Profit'],bots.map(b=>[b[0],b[1],b[2],(b[2]/b[1]*100).toFixed(1)+'%',L.fmt(b[3],'$',2)]));
+L.hbar('c-good',{unit:'$',dec:2,rows:[['Mentions markets (live)',7.57,'70 bets, 54% won, +$7.57, t = 1.8'],['Women’s college basketball props (paper)',6.04,'80 bets, 91% won, +$6.04, t = 1.3']]});
+const sc=[['NBA totals rules (paper)',1964,55,-106.57,-5.9],['E-basketball (live)',984,77,-63.04,-1.8],['Intl basketball endgame (paper)',257,32,-36.68,-3.9],['Goal-speed soccer',394,16,-31.15,-10.6],['NBA multi-leg (paper)',42,33,-30.30,-1.9],['E-soccer (live)',490,86,-28.48,-1.6],['E-soccer props (paper)',540,83,-17.86,-1.0],['Crypto long shots (paper)',579,84,-16.08,-1.8]];
+L.hbar('c-bad',{unit:'$',dec:0,rows:sc.map(s=>[s[0],s[3],s[0]+': '+s[1]+' bets, '+s[2]+'% won, '+L.fmt(s[3],'$',2)])});
+const all=sc.concat([['Mentions markets (live)',70,54,7.57,1.8],['Women’s college basketball props (paper)',80,91,6.04,1.3]]);
+L.scatter('c-wr',{xl:'Win rate',yl:'Profit per bet',xu:'%',yu:'¢',xd:0,yd:1,xn:'won',yn:'per bet',xmin:0,xmax:100,h:320,
+ pts:all.map(s=>({l:s[0],x:s[2],y:s[3]/s[1]*100,c:s[3]<0?'var(--neg)':'var(--pos)',lab:['Goal-speed soccer','E-soccer (live)','Mentions markets (live)','NBA multi-leg (paper)'].includes(s[0])}))});
+L.table('c-score-t',['Strategy group','Bets','Win rate','Profit','t-stat'],all.map(s=>[s[0],s[1].toLocaleString(),s[2]+'%',L.fmt(s[3],'$',2),s[4]]));
+
+</script>
+</body>
+</html>

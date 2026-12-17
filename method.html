@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method · Backtest ledger</title>
+<meta name="description" content="How the Backtest ledger tests were run: out-of-sample checks, costs, data sources, leverage, biases and the simulator model.">
+<meta name="claude:search" content="How the Backtest ledger tests were run: out-of-sample checks, costs, data sources, leverage, biases and the simulator model. Part of the Backtest ledger, a multi-page research site styled like a ruled financial report: stone background, black type, brick-red accents, charts on white panels.">
+<meta property="og:title" content="Method · Backtest ledger">
+<meta property="og:description" content="How the Backtest ledger tests were run: out-of-sample checks, costs, data sources, leverage, biases and the simulator model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0' y='12' width='4' height='6' fill='%23c8371e'/%3E%3Crect x='7' y='6' width='4' height='12' fill='%23141210'/%3E%3Crect x='14' y='0' width='4' height='18' fill='%23141210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('ledger-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Backtest ledger</a>
+<nav class="links" aria-label="Pages"><a href="index.html">Overview</a><a href="prediction-markets.html">Prediction markets</a><a href="stocks.html">Stocks</a><a href="crypto.html">Crypto</a><a href="options.html">Options</a><a href="portfolios.html">Portfolios</a><a href="viral.html">Viral ideas</a><a href="simulator.html">Simulator</a><a href="method.html" aria-current="page">Method</a></nav>
+<button class="theme" type="button" aria-label="Switch theme">☾</button>
+</div></header>
+<main>
+<section class="head"><div class="wrap"><h1>Method and limits</h1><p class="lede">How the tests were run, where the data came from, and what the results can and can't tell you.</p></div></section><section class="sec" style="border-top:0;padding-top:0"><div class="wrap"><div class="les" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>Out-of-sample check</b>Every rule was chosen on the older half of its data and judged on the newer half too. A result that's positive in only one half is treated as luck. With hundreds of rules tested, a few will look good by chance; requiring both halves catches most of them.</div><div><b>Costs</b>Kalshi's actual fee schedule. One basis point per round trip on SPY and QQQ, which is optimistic for retail; real spread and slippage is often 1–3 bp. 0.05% a side on crypto hourly strategies (futures rates; retail spot is 0.4–0.6% per trade). 0.4% round trip on both legs of the carry trade. Cboe option indices are before costs.</div><div><b>Data</b>Kalshi minute candles, order books and settled markets recorded by the bot itself; Alpaca 5-minute, 15-minute and daily stock bars (SIP feed); Coinbase hourly and daily candles; Deribit funding history (7,651 payments); Cboe benchmark index histories; SEC EDGAR 10-K filings for headcounts.</div><div><b>Leverage</b>Every backtest runs at 1× unless stated. Where the page talks about 1% a day, the leverage needed is the multiple that lifts the average daily return to 1%, and the Kelly figure is the leverage that maximizes long-run growth given the strategy's own volatility.</div><div><b>Biases</b>Stock lists come from companies that exist today (survivorship bias), which flatters momentum and stock-picking results. Some datasets cover only weeks (Kalshi 15-minute markets), so small edges can't be confirmed or ruled out. Paper bots don't pay the price impact a real order would.</div><div><b>Simulator</b>The simulator draws normally distributed daily returns matched to each backtest's yearly return and Sharpe ratio. Real returns have fatter tails, so real crashes, and real leverage wipeouts, are worse than it shows.</div></div><div class="panel" style="margin-top:32px"><h3>Test periods at a glance</h3><p class="sub">Years of data behind each area</p><div id="c-span"></div></div></div></section></main>
+<div class="wrap"><nav class="pager" aria-label="Next and previous page"><a class="pv" href="simulator.html"><small>Previous</small><b>Simulator</b></a></nav></div>
+<footer><div class="wrap">
+<p>Backtest ledger · research notebook, Nov–Dec 2026. Every number comes from a script run on real market data; methods and limits are on the <a href="method.html">Method</a> page.</p>
+<p>Research and education only, not financial advice. Backtests describe the past and don't promise future results.</p>
+</div></footer>
+<script src="assets/charts.js"></script>
+<script>
+
+L.hbar('c-span',{unit:' yrs',dec:1,signed:false,color:'var(--ink)',min:0,rows:[['Cboe option indices (2007–2026)',19.9],['Funding carry (Dec 2019–Dec 2026)',7.0],['SPY/QQQ intraday (2020–2026)',6.9],['Portfolios and momentum (2021–2026)',5.9],['Crypto hourly (2021–2026)',5.95],['Hiring-data test (2021–2026)',5.8],['Kalshi live bots (Nov–Dec 2026)',.04,'About two weeks'],['Kalshi 15-min BTC windows',.08,'About four weeks, 2,655 windows']]});
+
+</script>
+</body>
+</html>
